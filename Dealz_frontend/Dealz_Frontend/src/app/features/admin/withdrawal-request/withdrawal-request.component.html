@@ -1,0 +1,46 @@
+<h2 class="mb-4">💰 Quản lý yêu cầu rút tiền</h2>
+
+<div *ngIf="message" class="alert alert-success">{{ message }}</div>
+<div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+<div *ngIf="withdrawalRequests.length > 0; else noRequests">
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Seller ID</th>
+                    <th scope="col">Số tiền</th>
+                    <th scope="col">Số tài khoản</th>
+                    <th scope="col">Tên ngân hàng</th>
+                    <th scope="col">Tên chủ tài khoản</th>
+                    <th scope="col">Ngày yêu cầu</th>
+                    <th scope="col">Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let req of withdrawalRequests; let i = index">
+                    <th scope="row">{{ i + 1 }}</th>
+                    <td>{{ req.sellerId }}</td>
+                    <td>{{ req.amount | number: '1.0-0' }} VND</td>
+                    <td>{{ req.bankInfo?.accountNumber }}</td>
+                    <td>{{ req.bankInfo?.bankName ?? 'Không có thông tin' }}</td>
+                    <td>{{ req.bankInfo?.accountHolder }}</td>
+                    <td>{{ req.requestedAt | date: 'dd/MM/yyyy HH:mm' }}</td>
+                    <td>
+                        <button class="btn btn-success btn-sm me-2" (click)="processRequest(req, true)">
+                            ✅ Duyệt
+                        </button>
+                        <button class="btn btn-danger btn-sm" (click)="processRequest(req, false)">
+                            ❌ Từ chối
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<ng-template #noRequests>
+    <div class="alert alert-info">Không có yêu cầu rút tiền nào đang chờ xử lý.</div>
+</ng-template>

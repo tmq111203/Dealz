@@ -1,0 +1,33 @@
+.star-rating {
+    direction: rtl;
+    unicode-bidi: bidi-override;
+    display: inline-flex;
+}
+
+.star-rating input[type="radio"] {
+    display: none;
+}
+
+.star-rating label.star {
+    font-size: 2rem;
+    color: lightgray;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.star-rating input[type="radio"]:checked~label.star {
+    color: lightgray;
+}
+
+.star-rating label.star:hover,
+.star-rating label.star:hover~label.star,
+.star-rating input[type="radio"]:checked~label.star,
+.star-rating input[type="radio"]:checked+label.star,
+.star-rating input[type="radio"]:checked+label.star~label.star {
+    color: gold;
+}
+.bgr-color {
+    background-color: rgb(255, 140, 0) !important;
+    border-color: rgb(255, 140, 0) !important;
+    ;
+}

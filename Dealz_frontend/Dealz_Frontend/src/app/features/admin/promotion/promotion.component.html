@@ -1,0 +1,90 @@
+<div class="container mt-4">
+    <h2 class="text-primary mb-4">Quản lý mã khuyến mãi</h2>
+
+    <!-- Form -->
+    <div class="card shadow mb-4">
+        <div class="card-header bg-info text-white">
+            <strong>{{ isEditMode ? 'Chỉnh sửa mã khuyến mãi' : 'Thêm mã khuyến mãi mới' }}</strong>
+        </div>
+        <div class="card-body">
+            <form [formGroup]="promotionForm" (ngSubmit)="onSubmit()">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Mã code</label>
+                        <input type="text" class="form-control" formControlName="code" placeholder="Nhập mã code">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Giá trị giảm (%)</label>
+                        <input type="number" class="form-control" formControlName="discount">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Ngày bắt đầu</label>
+                        <input type="date" class="form-control" formControlName="startDate">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Ngày kết thúc</label>
+                        <input type="date" class="form-control" formControlName="endDate">
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-check-label me-3">Trạng thái hoạt động</label>
+                        <input type="checkbox" class="form-check-input" formControlName="isActive">
+                    </div>
+                </div>
+
+                <div class="mt-4 d-flex gap-2">
+                    <button type="submit" class="btn btn-success" [disabled]="promotionForm.invalid">
+                        {{ isEditMode ? 'Cập nhật' : 'Thêm mới' }}
+                    </button>
+                    <button type="button" class="btn btn-secondary" *ngIf="isEditMode"
+                        (click)="cancelEdit()">Hủy</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bảng danh sách -->
+    <div class="card shadow">
+        <div class="card-header bg-secondary text-white">
+            <strong>Danh sách mã khuyến mãi</strong>
+        </div>
+        <div class="card-body">
+            <div *ngIf="promotions.length === 0">Không có mã khuyến mãi nào.</div>
+            <div class="table-responsive" *ngIf="promotions.length > 0">
+                <table class="table table-bordered align-middle text-center">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Code</th>
+                            <th>Giảm (%)</th>
+                            <th>Ngày bắt đầu</th>
+                            <th>Ngày kết thúc</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let promo of promotions">
+                            <td>{{ promo.promoID }}</td>
+                            <td>{{ promo.code }}</td>
+                            <td>{{ promo.discount }}</td>
+                            <td>{{ promo.startDate | date: 'shortDate' }}</td>
+                            <td>{{ promo.endDate | date: 'shortDate' }}</td>
+                            <td>
+                                <button class="btn btn-sm btn-primary me-2" (click)="editPromotion(promo)">
+                                    <i class="bi bi-pencil"></i> Sửa
+                                </button>
+                                <button class="btn btn-sm btn-danger" (click)="deletePromotion(promo.promoID)">
+                                    <i class="bi bi-trash"></i> Xóa
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thông báo lỗi -->
+    <div *ngIf="errorMessage" class="alert alert-danger mt-3">
+        {{ errorMessage }}
+    </div>
+</div>

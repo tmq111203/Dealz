@@ -1,0 +1,15 @@
+.nav-link.active {
+    background-color: #007bff;
+    color: white !important;
+    border-radius: 5px;
+}
+
+.nav-link:hover {
+    background-color: #f0f0f0;
+    color: #007bff !important;
+}
+
+.nav-link.active {
+    background-color: #f0f0f0;
+    font-weight: bold;
+}

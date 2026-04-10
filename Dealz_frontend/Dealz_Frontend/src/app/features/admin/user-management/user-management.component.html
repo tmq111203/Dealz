@@ -1,0 +1,96 @@
+<div class="card">
+    <div class="card-body">
+        <h4 class="text-center mb-4 text-primary">Danh sách khách hàng</h4>
+
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <div class="d-flex align-items-center flex-wrap gap-2">
+                <label class="me-2">Hiển thị:</label>
+                <select class="form-select" style="width: 100px;" (change)="onPageSizeChange($event)">
+                    <option value="10">10</option>
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                </select>
+
+                <label class="ms-3 me-2">Tìm kiếm:</label>
+                <input class="form-control" type="text" placeholder="Nhập số điện thoại hoặc email"
+                    (input)="onSearchKeyChange($event)" style="width: 250px;" />
+            </div>
+
+            <button class="btn btn-success mt-2 mt-md-0" (click)="openUserModal(null, $event)">
+                <i class="fas fa-plus me-2"></i>Thêm người dùng
+            </button>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle text-center">
+                <thead class="table-light">
+                    <tr>
+                        <th><input type="checkbox" (change)="selectAll($event)" [checked]="allSelected" /></th>
+                        <th>Mã KH</th>
+                        <th>Trạng thái</th>
+                        <th>Email</th>
+                        <th>Vai trò</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let user of users" (click)="openUserModal(user, $event)" style="cursor: pointer;">
+                        <td>
+                            <input type="checkbox" [checked]="isChecked(user.userId)"
+                                (change)="toggleSelection(user.userId, $event); $event.stopPropagation()" />
+                        </td>
+                        <td>{{ user.userId }}</td>
+                        <td>{{ user.status ? "Hoạt động" : "Đang khóa" }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.role }}</td>
+                        <td>
+                            <button *ngIf="user.status" class="btn btn-sm btn-danger me-1"
+                                (click)="openModal(user, 'block', $event)">
+                                <i class="fas fa-lock"></i>
+                            </button>
+                            <button *ngIf="!user.status" class="btn btn-sm btn-success"
+                                (click)="openModal(user, 'unblock', $event)">
+                                <i class="fas fa-unlock"></i>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2">
+            <button class="btn btn-outline-danger" (click)="openModal(null, 'delete', $event)">
+                Xóa
+            </button>
+
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-outline-secondary btn-sm" (click)="previousPage()">Trước</button>
+                <span class="mx-2">{{ currentPage }}</span>
+                <span *ngIf="totalPages > 1">...</span>
+                <span *ngIf="totalPages > 1">{{ totalPages }}</span>
+                <button class="btn btn-outline-secondary btn-sm" (click)="nextPage()">Sau</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Angular thuần -->
+    <div class="modal-backdrop fade show" *ngIf="isUserModalOpen"></div>
+    <div class="modal fade show d-block" tabindex="-1" *ngIf="isUserModalOpen" role="dialog"
+        style="background: rgba(0,0,0,0.5)">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">{{ selectedUser ? 'Chỉnh sửa người dùng' : 'Thêm người dùng' }}</h5>
+                    <button type="button" class="btn-close" (click)="closeUserModal()"></button>
+                </div>
+                <div class="modal-body">
+                    <app-user-add *ngIf="!selectedUser"></app-user-add>
+                    <app-user-edit *ngIf="selectedUser" [user]="selectedUser"></app-user-edit>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" (click)="closeUserModal()">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,11 @@
+.form-control {
+    text-transform: unset;
+}
+
+.eye-icon {
+    cursor: pointer;
+}
+.brg-color {
+    background-color: rgb(48, 48, 48) !important;
+    border-color: rgb(48, 48, 48) !important;
+}

@@ -1,0 +1,59 @@
+<div *ngIf="product" class="container py-5">
+    <div class="row">
+        <div class="col-md-6">
+            <img [src]="product.image" class="img-fluid" [alt]="product.name" />
+        </div>
+        <div class="col-md-6">
+            <h2>{{ product.name }}</h2>
+            <p class="text-danger fw-bold">{{ product.price | currency: 'VND' }}</p>
+            <p>{{ product.description }}</p>
+            <p><strong>Còn lại:</strong> {{ product.stock }}</p>
+            <button class="btn btn-primary bgr-color">Thêm vào giỏ hàng</button>
+        </div>
+    </div>
+    <hr class="my-4">
+    <div class="card mt-4">
+        <div class="card-body">
+            <h5 class="card-title">Đánh giá sản phẩm</h5>
+            <form (ngSubmit)="submitReview()" #reviewForm="ngForm">
+                <div class="mb-3">
+                    <label class="form-label d-block">Đánh giá (1-5 sao)</label>
+                    <div class="star-rating">
+                        <ng-container *ngFor="let star of [5, 4, 3, 2, 1]">
+                            <input type="radio" id="star{{ star }}" name="rating" [value]="star"
+                                [(ngModel)]="newReview.rating" required>
+                            <label for="star{{ star }}" class="star">
+                                ★
+                            </label>
+                        </ng-container>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="comment" class="form-label">Bình luận</label>
+                    <textarea class="form-control" id="comment" [(ngModel)]="newReview.comment" name="comment"
+                        required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" [disabled]="!reviewForm.form.valid">Gửi đánh giá</button>
+            </form>
+        </div>
+    </div>
+
+    <h4>Đánh giá sản phẩm</h4>
+    <div *ngIf="reviewsWithUser.length > 0; else noReviews">
+        <div *ngFor="let item of reviewsWithUser" class="border p-3 mb-3 rounded">
+            <div class="d-flex justify-content-between">
+                <strong>{{ item.userEmail }}</strong>
+                <small class="text-muted">{{ item.review.createdAt | date:'short' }}</small>
+            </div>
+            <div>
+                <strong>Rating: {{ item.review.rating }}/5</strong>
+                <p>{{ item.review.comment }}</p>
+            </div>
+        </div>
+    </div>
+    <ng-template #noReviews>
+        <p>Chưa có đánh giá nào cho sản phẩm này.</p>
+    </ng-template>
+</div>

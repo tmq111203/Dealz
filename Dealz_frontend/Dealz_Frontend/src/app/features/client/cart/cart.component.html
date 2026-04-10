@@ -1,0 +1,101 @@
+<!-- page-header -->
+<div class="page-header py-3 bg-light border-bottom">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="/">Trang chủ</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Giỏ hàng</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<!-- cart-section -->
+<div class="container my-5">
+    <div class="mb-4">
+        <h2 class="fw-bold">Giỏ Hàng</h2>
+        <p><span class="text-primary fw-semibold">{{ count }}</span> sản phẩm trong giỏ hàng của bạn</p>
+    </div>
+
+    <div class="table-responsive shadow-sm border rounded">
+        <table class="table align-middle text-center">
+            <thead class="table-light">
+                <tr>
+                    <th><input type="checkbox" (change)="onSelectAll($event)" /></th>
+                    <th class="text-start">Sản phẩm</th>
+                    <th>Đơn giá</th>
+                    <th>Số lượng</th>
+                    <th>Thành tiền</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of cartItems">
+                    <td><input type="checkbox" (change)="onCheckboxChange(item.productID, $event)"
+                            [checked]="selectedProductIds.includes(item.productID)" /></td>
+                    <td class="text-start">
+                        <div class="d-flex align-items-center gap-3">
+                            <img [src]="item.imageUrl" alt="{{ item.productName }}" width="60" class="rounded border" />
+                            <div>
+                                <div class="fw-semibold">{{ item.productName }}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>{{ formatCurrency(item.price) }}</td>
+                    <td>
+                        <div class="d-flex justify-content-center align-items-center gap-1">
+                            <button class="btn btn-sm btn-outline-secondary"
+                                (click)="dcQuantity(item.productID, item.quantity)">-</button>
+                            <input type="number" class="form-control form-control-sm text-center" style="width: 60px;"
+                                [value]="item.quantity" min="1" max="10" readonly />
+                            <button class="btn btn-sm btn-outline-secondary"
+                                (click)="icQuantity(item.productID, item.quantity)">+</button>
+                        </div>
+                    </td>
+                    <td class="text-danger fw-semibold">{{ formatCurrency(item.totalPrice) }}</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-danger"
+                            (click)="onRemoveItem(item.productID, item.quantity)">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Cart Summary -->
+    <div class="row mt-4">
+        <div class="col-md-6 d-flex flex-column gap-3">
+            <a href="/products" class="btn btn-link text-decoration-none">
+                <i class="fas fa-arrow-left"></i> Tiếp tục mua hàng
+            </a>
+        </div>
+
+        <div class="col-md-6">
+            <div class="border p-4 rounded shadow-sm bg-light">
+                <h5 class="fw-bold mb-3">Thông tin thanh toán</h5>
+                <div class="mb-3 d-flex">
+                    <input type="text" class="form-control me-2" [(ngModel)]="discountCode"
+                        placeholder="Nhập mã ưu đãi" />
+                    <button class="btn btn-primary" (click)="applyDiscountCode()">Áp dụng</button>
+                </div>
+                <ul class="list-group list-group-flush mb-3">
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Tạm tính:</span>
+                        <span>{{ totalBeforeDiscount | currency : "VND" }}</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Giảm giá:</span>
+                        <span>- {{ discountAmount | currency : "VND" }}</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between fw-bold fs-5 text-danger">
+                        <span>Tổng cộng:</span>
+                        <span>{{ totalAmount | currency : "VND" }}</span>
+                    </li>
+                </ul>
+                <button class="btn btn-success w-100" (click)="onCheckOut()">Mua Hàng</button>
+            </div>
+        </div>
+    </div>
+</div>

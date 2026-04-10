@@ -1,0 +1,64 @@
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h3 class="mb-4 text-center">Thông Tin Ngân Hàng</h3>
+
+            <!-- Loading Spinner -->
+            <div *ngIf="loading" class="text-center my-4">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+
+            <!-- Alert Messages -->
+            <div *ngIf="successMessage" class="alert alert-success alert-dismissible fade show" role="alert">
+                {{ successMessage }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+            <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
+                {{ errorMessage }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+            <!-- Bank Info Form -->
+            <form [formGroup]="bankInfoForm" (ngSubmit)="onSubmit()" *ngIf="!loading">
+                <div class="mb-3">
+                    <label for="bankName" class="form-label">Tên Ngân Hàng</label>
+                    <input type="text" id="bankName" class="form-control" formControlName="bankName"
+                        placeholder="Nhập tên ngân hàng" />
+                    <div *ngIf="bankInfoForm.get('bankName')?.invalid && bankInfoForm.get('bankName')?.touched"
+                        class="text-danger">
+                        Tên ngân hàng là bắt buộc.
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="accountNumber" class="form-label">Số Tài Khoản</label>
+                    <input type="text" id="accountNumber" class="form-control" formControlName="accountNumber"
+                        placeholder="Nhập số tài khoản" />
+                    <div *ngIf="bankInfoForm.get('accountNumber')?.invalid && bankInfoForm.get('accountNumber')?.touched"
+                        class="text-danger">
+                        Số tài khoản là bắt buộc.
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="accountHolder" class="form-label">Chủ Tài Khoản</label>
+                    <input type="text" id="accountHolder" class="form-control" formControlName="accountHolder"
+                        placeholder="Nhập tên chủ tài khoản" />
+                    <div *ngIf="bankInfoForm.get('accountHolder')?.invalid && bankInfoForm.get('accountHolder')?.touched"
+                        class="text-danger">
+                        Chủ tài khoản là bắt buộc.
+                    </div>
+                </div>
+
+                <div class="text-end">
+                    <button type="submit" class="btn btn-primary" [disabled]="bankInfoForm.invalid">
+                        Cập Nhật Thông Tin
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

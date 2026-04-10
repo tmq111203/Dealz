@@ -1,0 +1,106 @@
+<!-- Breadcrumb -->
+<div class="bg-light py-3 border-bottom">
+    <div class="container">
+        <nav>
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="/">Trang chủ</a></li>
+                <li class="breadcrumb-item active">Đăng nhập</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<!-- Login Form -->
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <!-- Login Box -->
+        <div class="col-lg-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h3 class="text-center mb-4">Đăng nhập</h3>
+
+                    <form (ngSubmit)="onSubmit(loginForm)" #loginForm="ngForm">
+                        <!-- Email -->
+                        <div class="mb-3 position-relative">
+                            <label for="email" class="form-label">Email</label>
+                            <input id="email" name="email" type="email" class="form-control" placeholder="Nhập email"
+                                required [(ngModel)]="loginData.email" #email="ngModel" />
+                            <i class="fa fa-user position-absolute top-50 end-0 translate-middle-y pe-3 text-muted"></i>
+                            <div *ngIf="email.errors?.['invalidEmail'] && (email.touched || loginForm.submitted)"
+                                class="text-danger small mt-1">
+                                Email không hợp lệ.
+                            </div>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="mb-3 position-relative">
+                            <label class="form-label">Mật khẩu</label>
+                            <div class="input-group">
+                                <input [type]="showPassword ? 'text' : 'password'" name="password" class="form-control"
+                                    placeholder="Nhập mật khẩu" required [(ngModel)]="loginData.password" />
+                                <span class="input-group-text bg-white border-start-0" style="cursor:pointer;"
+                                    (click)="togglePasswordVisibility()">
+                                    <i class="fa" [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Submit -->
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-primary brg-color">Đăng nhập</button>
+                        </div>
+
+                        <!-- Links -->
+                        <div class="text-center mb-4">
+                            <a href="/register" class="me-3">Đăng ký</a>
+                            <a href="/forgot-password">Quên mật khẩu?</a>
+                        </div>
+                    </form>
+
+                    <!-- Social Login -->
+                    <div class="text-center">
+                        <p class="mb-2">Hoặc đăng nhập với</p>
+                        <div class="d-flex justify-content-center gap-3">
+                            <a href="#" class="btn btn-outline-primary"><i class="fa fa-facebook me-2"></i>Facebook</a>
+                            <a href="#" class="btn btn-outline-info"><i class="fa fa-twitter me-2"></i>Twitter</a>
+                            <a href="#" class="btn btn-outline-danger"><i class="fa fa-google-plus me-2"></i>Google+</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div class="col-lg-5 mt-5 mt-lg-0">
+            <div class="d-flex flex-column gap-4">
+                <div class="d-flex align-items-start">
+                    <img src="assets/images/feature_icon_1.png" class="me-3" width="50" />
+                    <div>
+                        <h5>Mức độ uy tín!</h5>
+                        <p class="mb-0 small text-muted">
+                            Được đánh giá an toàn, tin cậy hàng đầu Việt Nam với nhiều chính sách hỗ trợ khách hàng.
+                        </p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-start">
+                    <img src="assets/images/feature_icon_2.png" class="me-3" width="50" />
+                    <div>
+                        <h5>Thanh toán tức thì!</h5>
+                        <p class="mb-0 small text-muted">
+                            Liên kết với 90% ngân hàng, ví tiền, VISA, bảo đảm giao dịch nhanh và an toàn.
+                        </p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-start">
+                    <img src="assets/images/feature_icon_3.png" class="me-3" width="50" />
+                    <div>
+                        <h5>Ưu đãi hấp dẫn!</h5>
+                        <p class="mb-0 small text-muted">
+                            Mobistore luôn mang đến những ưu đãi tốt nhất cùng với chất lượng dịch vụ vượt trội.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

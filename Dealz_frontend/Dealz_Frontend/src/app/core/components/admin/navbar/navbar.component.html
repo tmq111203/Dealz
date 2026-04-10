@@ -1,0 +1,89 @@
+<!-- Sidebar -->
+<div id="sidebar-wrapper" class="bg-white border-end vh-100 position-fixed shadow-sm" style="width: 250px;">
+    <!-- Logo -->
+    <div class="text-center py-4 border-bottom">
+        <h4 class="mb-0 text-primary fw-bold">Dealz</h4>
+    </div>
+
+    <!-- User Info -->
+    <div class="d-flex align-items-center p-3 border-bottom">
+        <img src="/admin_assets/admin.jpg" alt="admin" class="rounded-circle me-3 border" width="50" height="50" />
+        <div>
+            <div class="text-muted small mb-1">Welcome to</div>
+            <div class="fw-semibold">Dealz</div>
+        </div>
+    </div>
+
+    <!-- Navigation Menu -->
+    <ul class="nav flex-column mt-3" id="menu" style="gap: 5px;">
+        <li class="nav-item" *ngIf="user.role === 'admin'">
+            <a href="/admin" class="nav-link sidebar-link">
+                <i class="fa fa-laptop me-2"></i>Trang chủ
+            </a>
+        </li>
+        <li class="nav-item" *ngIf="user.role === 'admin'">
+            <a [routerLink]="['/admin/category-management']" class="nav-link sidebar-link">
+                <i class="fas fa-mobile-alt me-2"></i>Quản lý danh mục
+            </a>
+        </li>
+        <li class="nav-item" *ngIf="user.role === 'admin' || user.role === 'seller'">
+            <a [routerLink]="['/admin/product-management']" class="nav-link sidebar-link">
+                <i class="fas fa-shopping-cart me-2"></i>Quản lý sản phẩm
+            </a>
+        </li>
+        <li class="nav-item" *ngIf="user.role === 'admin' || user.role === 'seller'">
+            <a [routerLink]="['/admin/order-management']" class="nav-link sidebar-link">
+                <i class="fas fa-archway me-2"></i>Quản lý đơn hàng
+            </a>
+        </li>
+        <li class="nav-item" *ngIf="user.role === 'admin'">
+            <a [routerLink]="['/admin/user-management']" routerLinkActive="active" class="nav-link sidebar-link">
+                <i class="fas fa-users me-2"></i>Quản lý người dùng
+            </a>
+        </li>
+        <li class="nav-item" *ngIf="user.role === 'admin'">
+            <a [routerLink]="['/admin/promotion']" routerLinkActive="active" class="nav-link sidebar-link">
+                <i class="fa fa-balance-scale me-2"></i>Quản lý mã khuyến mãi
+            </a>
+        </li>
+        <!-- <li class="nav-item" *ngIf="user.role === 'admin' || user.role === 'seller'">
+            <a [routerLink]="['/admin/seller-wallet']" class="nav-link sidebar-link">
+                <i class="fas fa-wallet me-2"></i>Ví của bạn
+            </a>
+        </li>
+        <li class="nav-item" *ngIf="user.role === 'admin' || user.role === 'seller'">
+            <a [routerLink]="['/admin/seller-bank-info']" class="nav-link sidebar-link">
+                <i class="fa fa-address-card me-2"></i>Tài khoản ngân hàng
+            </a>
+        </li>
+        <li class="nav-item" *ngIf="user.role === 'admin'">
+            <a [routerLink]="['/admin/withdrawal-request']" routerLinkActive="active" class="nav-link sidebar-link">
+                <i class="fa fa-usd me-2"></i>Yêu cầu rút tiền
+            </a>
+        </li> -->
+    </ul>
+</div>
+
+<style>
+    .sidebar-link {
+        padding: 10px 20px;
+        border-radius: 8px;
+        color: #343a40;
+        display: flex;
+        align-items: center;
+        transition: background-color 0.3s, color 0.3s;
+    }
+
+    .sidebar-link:hover,
+    .sidebar-link.active,
+    .sidebar-link.router-link-active {
+        background-color: #e9f1ff;
+        color: #0d6efd;
+        font-weight: 500;
+    }
+
+    .sidebar-link i {
+        width: 20px;
+        text-align: center;
+    }
+</style>

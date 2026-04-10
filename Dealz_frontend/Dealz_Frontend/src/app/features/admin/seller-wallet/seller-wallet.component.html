@@ -1,0 +1,93 @@
+<div class="container mt-4" *ngIf="wallet; else loading">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h4 class="card-title mb-4 text-primary">💼 Thông tin ví người bán</h4>
+
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <div class="border rounded p-3 bg-light">
+                        <p class="mb-1 text-muted">Số dư hiện tại</p>
+                        <h5 class="text-success">{{ wallet.balance | number: '1.0-0' }} VND</h5>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="border rounded p-3 bg-light">
+                        <p class="mb-1 text-muted">Đang chờ xử lý</p>
+                        <h5 class="text-warning">{{ wallet.pendingAmount | number: '1.0-0' }} VND</h5>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="border rounded p-3 bg-light">
+                        <p class="mb-1 text-muted">Cập nhật lần cuối</p>
+                        <h6>{{ wallet.lastUpdated | date: 'dd/MM/yyyy HH:mm' }}</h6>
+                    </div>
+                </div>
+            </div>
+
+            <hr />
+
+            <h5 class="text-primary">🏦 Gửi yêu cầu rút tiền</h5>
+            <form class="row g-2 align-items-center mb-3">
+                <div class="col-md-6">
+                    <input type="number" class="form-control" [(ngModel)]="withdrawalAmount" name="amount"
+                        placeholder="Nhập số tiền muốn rút" min="0" />
+                </div>
+                <div class="col-auto">
+                    <button type="button" class="btn btn-primary" (click)="requestWithdrawal()">Gửi yêu cầu</button>
+                </div>
+            </form>
+
+            <div *ngIf="message" class="alert alert-success">{{ message }}</div>
+            <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+            <hr />
+
+            <h5 class="text-primary">📄 Lịch sử yêu cầu rút tiền</h5>
+            <div *ngIf="withdrawalRequests.length > 0; else noRequests">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped align-middle mt-2">
+                        <thead class="table-light">
+                            <tr>
+                                <th>#</th>
+                                <th>Số tiền</th>
+                                <th>Trạng thái</th>
+                                <th>Ngày yêu cầu</th>
+                                <th>Ngày xử lý</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let req of withdrawalRequests; index as i">
+                                <td>{{ i + 1 }}</td>
+                                <td>{{ req.amount | number: '1.0-0' }} VND</td>
+                                <td>
+                                    <span class="badge" [ngClass]="{
+                      'bg-warning text-dark': req.status === 'Pending',
+                      'bg-success': req.status === 'Approved',
+                      'bg-danger': req.status === 'Rejected'
+                    }">
+                                        {{ req.status }}
+                                    </span>
+                                </td>
+                                <td>{{ req.requestedAt | date: 'dd/MM/yyyy HH:mm' }}</td>
+                                <td>{{ req.processedAt ? (req.processedAt | date: 'dd/MM/yyyy HH:mm') : '—' }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <ng-template #noRequests>
+                <p class="text-muted fst-italic">Chưa có yêu cầu rút tiền nào.</p>
+            </ng-template>
+        </div>
+    </div>
+</div>
+
+<ng-template #loading>
+    <div class="d-flex justify-content-center align-items-center" style="height: 200px;">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Đang tải...</span>
+        </div>
+        <span class="ms-2">Đang tải thông tin ví...</span>
+    </div>
+</ng-template>

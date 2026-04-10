@@ -1,0 +1,106 @@
+<div class="container mt-4">
+    <!-- Hero Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="hero-banner position-relative rounded overflow-hidden shadow">
+                <img src="../../../../assets/images/banner/home-kitchen.jpg" alt="Gia dụng hiện đại"
+                    class="img-fluid w-100">
+                <div
+                    class="hero-overlay position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-center align-items-start text-white p-5">
+                    <h1 class="display-5 fw-bold">Không gian sống tiện nghi</h1>
+                    <p class="lead">Sắm đồ gia dụng chất lượng cho tổ ấm của bạn</p>
+                    <a routerLink="/products" class="btn btn-lg btn-light mt-3 px-4 fw-semibold text-dark">
+                        Mua sắm ngay
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Categories Section -->
+    <div class="row text-center mb-5">
+        <h2 class="fw-bold text-uppercase mb-4 text-primary">Khám phá theo danh mục</h2>
+        <div class="d-flex flex-wrap justify-content-center gap-4">
+            <div *ngFor="let category of categories"
+                class="category-card-home d-flex flex-column justify-content-center align-items-center shadow-sm rounded p-4 bg-light hover-scale"
+                [routerLink]="['/products/category', category.slug]">
+                <img [src]="'../../../../assets/images/categories/' + category.image" alt="{{ category.name }}"
+                    class="img-fluid mb-3 rounded-circle border p-2 bg-white" style="width: 90px; height: 90px;" />
+                <span class="fw-semibold text-dark">{{ category.name }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Products -->
+    <div class="mb-5">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold text-uppercase text-success">Sản phẩm nổi bật</h2>
+            <p class="text-muted">Lựa chọn tốt nhất cho gia đình bạn</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-3" *ngFor="let product of newestProducts">
+                <div class="card h-100 border-0 shadow hover-lift">
+                    <a [routerLink]="['/product', product.productID]">
+                        <img [src]="product.image" class="card-img-top rounded-top" [alt]="product.name"
+                            style="height: 220px; object-fit: cover;" />
+                    </a>
+                    <div class="card-body d-flex flex-column">
+                        <h6 class="card-title fw-semibold text-truncate mb-2">
+                            <a [routerLink]="['/product', product.productID]" class="text-dark text-decoration-none">
+                                {{ product.name }}
+                            </a>
+                        </h6>
+                        <p class="text-danger fw-bold mb-2">
+                            {{ product.price | currency: 'VND' }}
+                        </p>
+                        <div class="mt-auto d-flex flex-column gap-2">
+                            <button class="btn btn-success btn-sm w-100" (click)="addToCart(product.productID)">
+                                <i class="bi bi-cart-plus"></i> Thêm vào giỏ
+                            </button>
+                            <button class="btn btn-outline-secondary btn-sm w-100">
+                                <i class="bi bi-heart"></i> Yêu thích
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recommend Products -->
+    <div class="mb-5">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold text-uppercase text-warning">Đề xuất cho bạn</h2>
+            <p class="text-muted">Gợi ý từ xu hướng mua sắm</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-3" *ngFor="let product of recommendProducts">
+                <div class="card h-100 border-0 shadow hover-lift">
+                    <a [routerLink]="['/product', product.productID]">
+                        <img [src]="product.image" class="card-img-top rounded-top" [alt]="product.name"
+                            style="height: 220px; object-fit: cover;" />
+                    </a>
+                    <div class="card-body d-flex flex-column">
+                        <h6 class="card-title fw-semibold text-truncate mb-2">
+                            <a [routerLink]="['/product', product.productID]" class="text-dark text-decoration-none">
+                                {{ product.name }}
+                            </a>
+                        </h6>
+                        <p class="text-danger fw-bold mb-2">
+                            {{ product.price | currency: 'VND' }}
+                        </p>
+                        <div class="mt-auto d-flex flex-column gap-2">
+                            <button class="btn btn-success btn-sm w-100" (click)="addToCart(product.productID)">
+                                <i class="bi bi-cart-plus"></i> Thêm vào giỏ
+                            </button>
+                            <button class="btn btn-outline-secondary btn-sm w-100">
+                                <i class="bi bi-heart"></i> Yêu thích
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
